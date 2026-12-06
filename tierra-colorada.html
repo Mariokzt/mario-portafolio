@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierra Colorada — Yerba y mates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF7F2;color:#1F2A22;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+header{border-bottom:1px solid #E8DFD3}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
+nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+.cart{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:none;background:#1F2A22;color:#FBF7F2;font-size:15px;font-weight:600}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:56px}
+.hero .txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.pill{align-self:flex-start;padding:6px 12px;border-radius:999px;background:#F3E3D8;color:#9A3412;font-size:13px;font-weight:600}
+.hero h1{margin:0;font-size:clamp(38px,6vw,56px);line-height:1.05;letter-spacing:-1px}
+.hero p{margin:0;font-size:18px;line-height:1.6;color:#4A5A4E;max-width:520px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn.primary{background:#B4441F;color:#fff}
+.btn.ghost{border:1px solid #1F2A22}
+.art{flex:1 1 380px;min-width:0;border-radius:24px;overflow:hidden;background:#2F4A38}
+.art svg{display:block;width:100%;height:auto}
+.sec{padding-top:40px;padding-bottom:64px}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.sechead h2{margin:0;font-size:36px;letter-spacing:-.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid #1F2A22;background:transparent;color:#1F2A22}
+.chip.on{background:#1F2A22;color:#FBF7F2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:#fff;border:1px solid #E8DFD3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{height:180px;display:flex;align-items:center;justify-content:center}
+.card .in{padding:20px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
+.cat{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#9A3412}
+.card h3{margin:0;font-size:20px}
+.card p{margin:0;font-size:14px;line-height:1.5;color:#4A5A4E;flex-grow:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.price{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:none;background:#1F2A22;color:#FBF7F2;font-size:14px;font-weight:600;white-space:nowrap}
+.combo{background:#2F4A38;color:#F4EFE6}
+.combo .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.combo h2{margin:0;font-size:36px}
+.combo p{margin:0;font-size:17px;line-height:1.6;color:#CFE0D3}
+.combobtn{min-height:52px;border-radius:999px;border:none;background:#E8B04A;color:#1F2A22;font-size:16px;font-weight:700;width:100%}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding-top:64px;padding-bottom:64px}
+.feat h3{margin:8px 0;font-size:18px}
+.feat p{margin:0;font-size:15px;line-height:1.5;color:#4A5A4E}
+footer{border-top:1px solid #E8DFD3}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-top:40px;padding-bottom:40px;font-size:14px;color:#4A5A4E}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;color:#1F2A22}
+input{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #C9BBA9;font-size:15px;min-width:220px}
+.sub{min-height:44px;padding:0 20px;border-radius:12px;border:none;background:#B4441F;color:#fff;font-weight:600}
+.back{position:fixed;left:16px;bottom:16px;background:#1F2A22;color:#FBF7F2;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#" class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#B4441F"/><path d="M9 19c3-7 11-9 14-8-1 6-6 11-14 8z" fill="#FBF7F2"/></svg>Tierra Colorada</a>
+<nav aria-label="Principal"><a href="#productos">Productos</a><a href="#combos">Combos</a><a href="#envios">Envíos</a><a href="#contacto">Contacto</a></nav>
+<button class="cart" type="button" aria-label="Ver carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Carrito (<span id="count">0</span>)</button>
+</div></header>
+
+<section class="wrap hero">
+<div class="txt">
+<span class="pill">Desde Misiones a todo el país</span>
+<h1>Yerba de verdad, directo del secadero a tu mate.</h1>
+<p>Elegimos yerba estacionada, mates de calabaza y bombillas de alpaca. Pedís hoy, te llega en la semana.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn primary" href="#productos">Ver productos</a><a class="btn ghost" href="#combos">Armá tu combo</a></div>
+</div>
+<div class="art"><svg viewBox="0 0 480 400" role="img" aria-label="Ilustración de un mate sobre tierra colorada">
+<circle cx="370" cy="90" r="46" fill="#E8B04A"/>
+<path d="M0 290 Q120 230 240 270 T480 250 V400 H0Z" fill="#B4441F"/>
+<path d="M0 330 Q140 290 270 320 T480 310 V400 H0Z" fill="#8E3418"/>
+<g transform="translate(170 150)"><path d="M14 30 Q0 120 70 136 Q140 120 126 30 Z" fill="#C98A4B"/><rect x="8" y="20" width="124" height="18" rx="9" fill="#D9D3C7"/><path d="M58 24 L104 -60" stroke="#D9D3C7" stroke-width="9" stroke-linecap="round"/><ellipse cx="70" cy="26" rx="52" ry="9" fill="#4F7A3A"/></g>
+</svg></div>
+</section>
+
+<section id="productos" class="wrap sec">
+<div class="sechead"><h2>Lo más pedido</h2><div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="combos" class="combo"><div class="wrap">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2>Combo Matero</h2>
+<p>Mate de calabaza curado, bombilla de alpaca y 1 kg de yerba estacionada. Listo para regalar.</p>
+<div style="display:flex;align-items:baseline;gap:12px"><span class="price" style="font-size:40px">$ 38.900</span><span style="color:#CFE0D3;text-decoration:line-through">$ 45.700</span></div>
+</div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px"><button class="combobtn" type="button" id="combo">Agregar combo al carrito</button><span style="font-size:14px;color:#CFE0D3;text-align:center">Hasta 6 cuotas sin interés</span></div>
+</div></section>
+
+<section id="envios" class="wrap feat">
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B4441F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Envíos a todo el país</h3><p>Gratis en compras desde $ 40.000.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B4441F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><h3>Pagá como quieras</h3><p>Tarjeta, transferencia o Mercado Pago.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B4441F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>Cambios sin vueltas</h3><p>Tenés 30 días para cambiar tu compra.</p></div>
+</section>
+
+<footer id="contacto"><div class="wrap foot">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#1F2A22">Tierra Colorada</span><span>Posadas, Misiones · Proyecto de muestra</span></div>
+<form onsubmit="event.preventDefault();this.querySelector('.sub').textContent='¡Listo!'"><label>Recibí ofertas por mail<input type="email" placeholder="tu@mail.com" required></label><button class="sub" type="submit">Suscribirme</button></form>
+</div></footer>
+
+<a class="back" href="index.html">← Portfolio</a>
+
+<script>
+const products=[
+{id:'y1',cat:'Yerba',name:'Yerba estacionada 1 kg',desc:'Molienda tradicional, 24 meses de estacionamiento.',price:'$ 6.900',tint:'#E6EEDF'},
+{id:'y2',cat:'Yerba',name:'Yerba suave 500 g',desc:'Baja en polvo, ideal para empezar el día.',price:'$ 3.800',tint:'#EEF2E4'},
+{id:'m1',cat:'Mates',name:'Mate de calabaza',desc:'Calabaza curada a mano, virola de alpaca.',price:'$ 18.500',tint:'#F3E3D8'},
+{id:'m2',cat:'Mates',name:'Mate imperial',desc:'Forrado en cuero, con base de alpaca.',price:'$ 32.000',tint:'#F1DCCB'},
+{id:'b1',cat:'Bombillas',name:'Bombilla de alpaca',desc:'Pico curvo y filtro desmontable.',price:'$ 9.400',tint:'#ECE7DD'},
+{id:'b2',cat:'Bombillas',name:'Bombilla de acero',desc:'Liviana y fácil de limpiar.',price:'$ 4.200',tint:'#E9E9E4'}];
+const icons={
+Yerba:'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4F7A3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c2-9 9-13 14-14-1 8-6 13-14 14z"/><path d="M5 19 13 11"/></svg>',
+Mates:'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#9A3412" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9q-1 9 6 10 7-1 6-10z"/><path d="M5 8h14"/><path d="M12 8l4-6"/></svg>',
+Bombillas:'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6B6B60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20 18 4"/><ellipse cx="7.5" cy="20" rx="2.5" ry="1.5"/></svg>'};
+const cart={};let filter='Todo';
+const $=s=>document.querySelector(s);
+function total(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function render(){
+$('#filters').innerHTML=['Todo','Yerba','Mates','Bombillas'].map(f=>`<button type="button" class="chip${f===filter?' on':''}" data-f="${f}">${f}</button>`).join('');
+$('#grid').innerHTML=products.filter(p=>filter==='Todo'||p.cat===filter).map(p=>`<article class="card"><div class="ph" style="background:${p.tint}">${icons[p.cat]}</div><div class="in"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${p.price}</span><button type="button" class="add" data-id="${p.id}">${cart[p.id]?'Agregado ('+cart[p.id]+')':'Agregar'}</button></div></div></article>`).join('');
+$('#count').textContent=total();
+$('#combo').textContent=cart.combo?'Combo agregado ('+cart.combo+')':'Agregar combo al carrito';
+}
+document.addEventListener('click',e=>{
+const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render()}
+const a=e.target.closest('[data-id]');if(a){cart[a.dataset.id]=(cart[a.dataset.id]||0)+1;render()}
+if(e.target.closest('#combo')){cart.combo=(cart.combo||0)+1;render()}
+});
+render();
+</script>
+</body>
+</html>
